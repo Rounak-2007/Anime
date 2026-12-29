@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crunchyroll - Anime Streaming</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #141716;
+      color: white;
+    }
+
+    
+    .navbar {
+      height: 70px;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #23252b;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      color: #ff7900;
+      font-size: 27px;
+      font-weight: bold;
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    .nav-links a:hover {
+      color: #ff7900;
+    }
+
+    
+    .hero {
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      padding: 60px 5%;
+      background:
+        linear-gradient(90deg, #141519 5%, rgba(20,21,25,.8) 40%, transparent 100%),
+        linear-gradient(0deg, #141519 0%, transparent 35%),
+        url("https://imgs.search.brave.com/rsCq-u0eWee96aJm5vgrMN08eILTPivqmKzMXfvmtW0/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzc1LzQw/LzUxLzc1NDA1MTIz/ODIzZjg4NTIwNTJl/M2NjNjhhNzIyMjJj/LmpwZw")
+        center/cover;
+    }
+
+    .hero-content {
+      max-width: 520px;
+    }
+
+    .tag {
+      color: #8e6038;
+      font-weight: bold;
+      margin-bottom: 15px;
+      letter-spacing: 2px;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      line-height: 1.7;
+      margin-bottom: 25px;
+      color: #e1e1e1;
+    }
+
+    .btn {
+      padding: 13px 24px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+      margin-right: 10px;
+      border-radius: 3px;
+    }
+
+    .play {
+      background: #ff7900;
+      color: #111;
+    }
+
+    .info {
+      background: #33353d;
+      color: white;
+    }
+
+    .btn:hover {
+      opacity: .8;
+    }
+
+    
+
+    
+    .section {
+      padding: 30px 5%;
+    }
+
+    .section h2 {
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+
+    .movies {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 5px 3px 18px;
+      scrollbar-width: thin;
+      scrollbar-color: #555 #141519;
+    }
+
+    .movie {
+      flex: 0 0 185px;
+      cursor: pointer;
+      transition: transform .25s;
+    }
+
+    .movie:hover {
+      transform: scale(1.05);
+    }
+
+    .movie img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 5px;
+      background: #292a30;
+    }
+
+    .movie-title {
+      margin-top: 10px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .movie-meta {
+      color: #aaa;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.85);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: #23252b;
+      padding: 30px;
+      max-width: 480px;
+      width: 100%;
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .modal-content h2 {
+      color: #ff7900;
+      margin-bottom: 15px;
+    }
+
+    .modal-content p {
+      line-height: 1.7;
+      color: #ddd;
+      margin-bottom: 20px;
+    }
+
+    .close {
+      position: absolute;
+      right: 18px;
+      top: 12px;
+      font-size: 30px;
+      cursor: pointer;
+    }
+
+    footer {
+      padding: 30px 5%;
+      background: #23252b;
+      color: #aaa;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 700px) {
+      .navbar {
+        padding: 0 4%;
+      }
+
+      .logo {
+        font-size: 22px;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .hero {
+        min-height: 450px;
+        padding: 45px 5%;
+        background-position: center;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero p {
+        font-size: 14px;
+      }
+
+      .movie {
+        flex-basis: 140px;
+      }
+
+      .movie img {
+        height: 205px;
+      }
+
+      .section {
+        padding: 25px 4%;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .nav-links {
+        gap: 8px;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      .logo {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="logo"><b><t>GURU JI ANIME</t></b></div>
+
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#popular">Anime</a></li>
+      <li><a href="#trending">Trending</a></li>
+      <li><a href="#movies">Movies</a></li>
+    </ul>
+  </nav>
+
+  
+  <section class="hero">
+    <div class="hero-content">
+      <div class="tag">FEATURED ANIME</div>
+      <h1>Demon Slayer</h1>
+
+    
+
+      <button class="btn play"
+        onclick="playAnime('Demon Slayer')">
+        ▶ Start Watching
+      </button>
+
+      <button class="btn info"
+        onclick="showInfo('Demon Slayer')">
+        ⓘ More Info
+      </button>
+    </div>
+  </section>
+
+
+
+  
+  <section class="section" id="popular">
+    <h2> 😈 Movies </h2>
+
+    <div class="movies">
+
+      <div class="movie" onclick="openAnime('Naruto')">
+        <img src="https://imgs.search.brave.com/xHbXzpkpp9x53cWeZIyTL2jtp_GHUvFTTI95zpoxndI/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJzLmNvbS9p/bWFnZXMvdGh1bWJu/YWlsL2Jlbi0xMC1m/aXJzdC0xMC1hbGll/bnMtaHN0cGEweDM2/dXI1a3V5Yi5qcGc"
+             alt="Ben 10">
+            
+        <div class="movie-title">Ben 10</div>
+        <div class="movie-meta">Action • Adventure</div>
+      </div>
+
+      <div class="movie" onclick="openAnime('One Piece')">
+        <img src="https://imgs.search.brave.com/6qAsBpbO_yLH1vMoHMEieRjl4_Qka7iNuXBvDLII-FE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJjYXZlLmNv/bS93cC93cDUzNTcw/MzAuanBn"
+             alt="Venom">
+        <div class="movie-title">Venom</div>
+        <div class="movie-meta">Adventure • Fantasy</div>
+      </div>
+
+      <div class="movie" onclick="openAnime('Attack on Titan')">
+        <img src="https://imgs.search.brave.com/2WCGgIgxQaAH9Z0mez4KIE73k17yXT2__wOXuDb-PBM/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pLnJl/ZGQuaXQvN3VuNGNw/YndhOWNjMS5qcGc"
+             alt="Spider man">
+        <div class="movie-title">Spider man</div>
+        <div class="movie-meta">Action • Dark Fantasy</div>
+      </div>
+
+      <div class="movie" onclick="openAnime('Death Note')">
+        <img src="https://imgs.search.brave.com/jBBr3s_afL6iQNUolUaztCknPXEdw6qyQc04Hs6oo-w/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJhY2Nlc3Mu/Y29tL2Z1bGwvNzEx/MDc2Ni5qcGc"
+             alt="Marvel">
+        <div class="movie-title">Marvel</div>
+        <div class="movie-meta">Mystery • Thriller</div>
+      </div>
+
+      <div class="movie" onclick="openAnime('Jujutsu Kaisen')">
+        <img src="https://imgs.search.brave.com/5P0Okg-Dvrf-GYaUP4tPuZDiC1kHkmjkGlZ9L1ym1l8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJjYXQuY29t/L3cvZnVsbC81Lzcv/NS83OTkyNS0xOTIw/eDEwODAtZGVza3Rv/cC1mdWxsLWhkLWh1/bGstd2FsbHBhcGVy/LmpwZw"
+             alt="Hulk">
+        <div class="movie-title">Hulk</div>
+        <div class="movie-meta">Action • Supernatural</div>
+      </div>
+
+    </div>
+
+    <div class="movie" onclick="openAnime('Jujutsu Kaisen')">
+        <img src="https://imgs.search.brave.com/jDr4In1kw-k_stPQ6WbgnC4p57vo0fXX4vG3CnNs5gU/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9wcmV2/aWV3LnJlZGQuaXQv/dGhlLW1hcnZlbC1j/aW5lbWF0aWMtdW5p/dmVyc2UtdjAtMnk5/bHJvb2xrMHowMS5q/cGc_d2lkdGg9NjQw/JmNyb3A9c21hcnQm/YXV0bz13ZWJwJnM9/M2QzMDAxYThmYTM1/YjAwODUxM2EyNGYz/ZmI4ZTJmOGVlNTlj/MDQ2Mw"
+             alt="Marvel">
+        <div class="movie-title">Marvel</div>
+        <div class="movie-meta">Action • Supernatural</div>
+      </div>
+
+    </div>
+
+
+
+
+
+    <h2>🔥 Popular Anime</h2>
+
+    <div class="movies">
+
+      <div class="movie" onclick="openAnime('Naruto')">
+        <img src="https://cdn.myanimelist.net/images/anime/13/17405.jpg"
+             alt="Naruto">
+        <div class="movie-title">Naruto</div>
+        <div class="movie-meta">Action • Adventure</div>
+      </div>
+
+      <div class="movie" onclick="openAnime('One Piece')">
+        <img src="https://cdn.myanimelist.net/images/anime/6/73245.jpg"
+             alt="One Piece">
+        <div class="movie-title">One Piece</div>
+        <div class="movie-meta">Adventure • Fantasy</div>
+      </div>
+
+      <div class="movie" onclick="openAnime('Attack on Titan')">
+        <img src="https://cdn.myanimelist.net/images/anime/10/47347.jpg"
+             alt="Attack on Titan">
+        <div class="movie-title">Attack on Titan</div>
+        <div class="movie-meta">Action • Dark Fantasy</div>
+      </div>
+
+      <div class="movie" onclick="openAnime('Death Note')">
+        <img src="https://cdn.myanimelist.net/images/anime/9/9453.jpg"
+             alt="Death Note">
+        <div class="movie-title">Death Note</div>
+        <div class="movie-meta">Mystery • Thriller</div>
+      </div>
+
+      <div class="movie" onclick="openAnime('Jujutsu Kaisen')">
+        <img src="https://cdn.myanimelist.net/images/anime/1171/109222.jpg"
+             alt="Jujutsu Kaisen">
+        <div class="movie-title">Jujutsu Kaisen</div>
+        <div class="movie-meta">Action • Supernatural</div>
+      </div>
+
+    </div>
+  </section>
+
+  
+
+
+  <section class="section" id="trending">
+    <h2>⚡ Trending Now</h2>
+
+    <div class="movies">
+
+      <div class="movie" onclick="openAnime('Demon Slayer')">
+        <img src="https://cdn.myanimelist.net/images/anime/1286/99889.jpg"
+             alt="Demon Slayer">
+        <div class="movie-title">Demon Slayer</div>
+        <div class="movie-meta">Action • Fantasy</div>
+      </div>
+
+      <div class="movie" onclick="openAnime('My Hero Academia')">
+        <img src="https://cdn.myanimelist.net/images/anime/10/78745.jpg"
+             alt="My Hero Academia">
+        <div class="movie-title">My Hero Academia</div>
+        <div class="movie-meta">Action • Superhero</div>
+      </div>
+
+      <div class="movie" onclick="openAnime('Chainsaw Man')">
+        <img src="https://cdn.myanimelist.net/images/anime/1806/126216.jpg"
+             alt="Chainsaw Man">
+        <div class="movie-title">Chainsaw Man</div>
+        <div class="movie-meta">Action • Horror</div>
+      </div>
+
+      <div class="movie" onclick="openAnime('Spy x Family')">
+        <img src="https://cdn.myanimelist.net/images/anime/1441/122795.jpg"
+             alt="Spy x Family">
+        <div class="movie-title">Spy x Family</div>
+        <div class="movie-meta">Comedy • Action</div>
+      </div>
+
+      <div class="movie" onclick="openAnime('Solo Leveling')">
+        <img src="https://cdn.myanimelist.net/images/anime/1801/142390.jpg"
+             alt="Solo Leveling">
+        <div class="movie-title">Solo Leveling</div>
+        <div class="movie-meta">Action • Fantasy</div>
+      </div>
+
+    </div>
+  </section>
+
+  
+
+
+  <section class="section" id="movies">
+    <h2>🎬 Anime Movies</h2>
+
+    <div class="movies">
+
+      <div class="movie" onclick="openAnime('Your Name')">
+        <img src="https://cdn.myanimelist.net/images/anime/5/87048.jpg"
+             alt="Your Name">
+        <div class="movie-title">Your Name</div>
+        <div class="movie-meta">Romance • Drama</div>
+      </div>
+
+      <div class="movie" onclick="openAnime('Spirited Away')">
+        <img src="https://cdn.myanimelist.net/images/anime/6/79597.jpg"
+             alt="Spirited Away">
+        <div class="movie-title">Spirited Away</div>
+        <div class="movie-meta">Fantasy • Adventure</div>
+      </div>
+
+      <div class="movie" onclick="openAnime('Weathering with You')">
+        <img src="https://cdn.myanimelist.net/images/anime/1880/101146.jpg"
+             alt="Weathering with You">
+        <div class="movie-title">Weathering with You</div>
+        <div class="movie-meta">Romance • Fantasy</div>
+      </div>
+
+      <div class="movie" onclick="openAnime('Suzume')">
+        <img src="https://cdn.myanimelist.net/images/anime/1598/128450.jpg"
+             alt="Suzume">
+        <div class="movie-title">Suzume</div>
+        <div class="movie-meta">Adventure • Fantasy</div>
+      </div>
+
+    </div>
+  </section>
+
+  
+
+
+  <div class="modal" id="animeModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">×</span>
+
+      <h2 id="modalTitle">Anime Title</h2>
+
+      <p id="modalDescription">
+        Discover your next favorite anime.
+      </p>
+
+      <button class="btn play" id="modalPlay">
+        ▶ Start Watching
+      </button>
+    </div>
+  </div>
+
+  <footer>
+    <p>Anime fans, welcome home. 🍊</p>
+    <p style="margin-top:10px">
+      Demo project inspired by anime streaming platforms.
+      Not affiliated with Crunchyroll.
+    </p>
+  </footer>
+
+  <script>
+    const descriptions = {
+      "Demon Slayer":
+        "Tanjiro Kamado joins the Demon Slayer Corps to save his sister and avenge his family.",
+
+      "Naruto":
+        "Follow Naruto Uzumaki on his journey to become the strongest ninja and earn the respect of his village.",
+
+      "One Piece":
+        "Monkey D. Luffy and his crew sail across dangerous seas in search of the legendary One Piece treasure.",
+
+      "Attack on Titan":
+        "Humanity fights for survival against terrifying Titans beyond the walls protecting their last strongholds.",
+
+      "Death Note":
+        "A mysterious notebook gives a brilliant student the power to kill anyone whose name he writes in it.",
+
+      "Jujutsu Kaisen":
+        "Yuji Itadori enters the dangerous world of curses after swallowing a powerful cursed object.",
+
+      "My Hero Academia":
+        "A determined boy dreams of becoming a hero in a world where extraordinary superpowers are common.",
+
+      "Chainsaw Man":
+        "Denji's life changes when he gains the powers of a chainsaw devil and enters a dangerous new world.",
+
+      "Spy x Family":
+        "A secret agent builds a fake family for a mission, unaware that his new family members hide secrets of their own.",
+
+      "Solo Leveling":
+        "A weak hunter gains a mysterious power that allows him to grow stronger after surviving deadly battles.",
+
+      "Your Name":
+        "Two teenagers mysteriously begin switching bodies and try to find each other across time and distance.",
+
+      "Spirited Away":
+        "A young girl enters a magical spirit world and must find the courage to rescue her parents.",
+
+      "Weathering with You":
+        "A runaway teenager meets a girl with a mysterious ability to influence the weather.",
+
+      "Suzume":
+        "A young girl travels across Japan to close mysterious doors that threaten to unleash disasters."
+    };
+
+    function openAnime(name) {
+      document.getElementById("modalTitle").textContent = name;
+
+      document.getElementById("modalDescription").textContent =
+        descriptions[name] || "Discover your next favorite anime.";
+
+      document.getElementById("modalPlay").onclick = function() {
+        playAnime(name);
+      };
+
+      document.getElementById("animeModal").style.display = "flex";
+    }
+
+    function showInfo(name) {
+      openAnime(name);
+    }
+
+    function playAnime(name) {
+      alert(
+        "You selected " + name +
+        "! Connect a licensed streaming source to play full episodes."
+      );
+    }
+
+    function closeModal() {
+      document.getElementById("animeModal").style.display = "none";
+    }
+
+    window.addEventListener("click", function(event) {
+      const modal = document.getElementById("animeModal");
+
+      if (event.target === modal) {
+        closeModal();
+      }
+    });
+
+    window.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") {
+        closeModal();
+      }
+    });
+  </script>
+
+</body>
+</html>
+                 
